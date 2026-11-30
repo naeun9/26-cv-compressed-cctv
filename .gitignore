@@ -230,3 +230,7 @@ __MACOSX/
 
 # 예외: Urban Tracker 영상
 !Urban Tracker/*.avi
+
+# 학습 results
+# E3 분석 결과 폴더 제외
+e3_diagnosis_results/
