@@ -1,0 +1,66 @@
+{
+ "none_AP250": 30.46,
+ "repro_ok": true,
+ "vs": {
+  "FT_det": {
+   "250": {
+    "d_AP": 19.1,
+    "d_APs": 3.96,
+    "seed_range_AP": 3.55,
+    "seed_range_APs": 0.8,
+    "verdict": "모듈이 FT보다 낫다"
+   },
+   "500": {
+    "d_AP": 27.76,
+    "d_APs": 8.02,
+    "seed_range_AP": 2.15,
+    "seed_range_APs": 0.67,
+    "verdict": "모듈이 FT보다 낫다"
+   },
+   "4000": {
+    "A_minus_none": -2.14,
+    "FT_minus_none": -33.46,
+    "verdict": "모듈이 고화질 유지가 낫다"
+   },
+   "1000": {
+    "A_minus_none": -1.43,
+    "FT_minus_none": -32.46,
+    "verdict": "모듈이 고화질 유지가 낫다"
+   },
+   "ref": {
+    "FT_minus_none": -32.92,
+    "verdict": "FT는 깨끗한 영상 성능을 잃는다"
+   }
+  },
+  "FT_kd": {
+   "250": {
+    "d_AP": 2.53,
+    "d_APs": 2.09,
+    "seed_range_AP": 0.26,
+    "seed_range_APs": 1.37,
+    "verdict": "모듈이 FT보다 낫다"
+   },
+   "500": {
+    "d_AP": 7.74,
+    "d_APs": 5.21,
+    "seed_range_AP": 3.27,
+    "seed_range_APs": 0.67,
+    "verdict": "모듈이 FT보다 낫다"
+   },
+   "4000": {
+    "A_minus_none": -2.14,
+    "FT_minus_none": -13.37,
+    "verdict": "모듈이 고화질 유지가 낫다"
+   },
+   "1000": {
+    "A_minus_none": -1.43,
+    "FT_minus_none": -11.53,
+    "verdict": "모듈이 고화질 유지가 낫다"
+   },
+   "ref": {
+    "FT_minus_none": -12.75,
+    "verdict": "FT는 깨끗한 영상 성능을 잃는다"
+   }
+  }
+ }
+}
