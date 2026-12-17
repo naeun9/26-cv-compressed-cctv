@@ -24,7 +24,7 @@
 
 `BKRS/`는 이름과 달리 설계 이후에 근거를 확인한 실험이다.
 
-**최종보고서와의 대응:** 4.3절의 비트레이트별 성능(표 3)은 A-3, 특징 오차와 미탐률의 상관은 D, 4.5.2절의 계층별 특징 대체 분석은 `BKRS/`의 실험이다. `BKRS/`의 E1~E5는 `module_CYS`의 E1~E11과 다른 실험이다.
+**최종보고서와의 대응:** 4.3절의 비트레이트별 성능(표3)은 A-3, 특징 오차와 미탐률의 상관은 D, 4.5.2절의 계층별 특징 대체 분석은 `BKRS/`의 실험이다. `BKRS/`의 E1–E5는 `module_CYS`의 E1–E11과 다른 실험이다.
 
 ## 실행 순서 (Kaggle Input 관계)
 
@@ -44,11 +44,11 @@ T2_tsbow_val_verify (Input 없음, Hugging Face에서 다운로드)
 
 ## 공통 조건
 
-- **데이터:** UVG-VCM(A~D), TSBOW(TSBOW_check). Urban Tracker St-Marc는 `BKRS/`에서만 사용
+- **데이터:** UVG-VCM(A–D), TSBOW(TSBOW_check). Urban Tracker St-Marc는 `BKRS/`에서만 사용
 - **기준 영상:** UVG-VCM 4K·60fps → 짝수 프레임(30fps) → 1280×720 yuv420p, FFV1 무손실
 - **압축(A-3 이후):** libx264, veryfast, zerolatency, High, CBR(`-b:v`=`-maxrate`=`-bufsize`), GOP 60, scene cut 끔
 - **탐지기:** COCO 사전학습 YOLO26s, 추가 학습 없음, `conf=0.001`, `max_det=300`
-- **객체 크기:** 720p 기준 면적으로 작음 `< 32²`, 중간 `32²~96²`, 큼 `≥ 96²`
+- **객체 크기:** 720p 기준 면적으로 작음 `< 32²`, 중간 `32²–96²`, 큼 `≥ 96²`
 - **Ultralytics:** 8.4.165 고정. B만 버전을 고정하지 않음
 
 ## 해석할 때 주의할 점

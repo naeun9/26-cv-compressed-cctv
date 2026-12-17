@@ -11,8 +11,8 @@
 | 노트북 | 차수 | 인코딩 | 비트레이트 (kbps) | Output |
 |---|---|---|---|---|
 | [A1_uvg_eval_yolo](A1_uvg_eval_yolo.ipynb) | A-1 | 2-pass, medium, GOP 250 (`01_uvg_build_dataset` 압축본) | 4000 / 2000 / 1000 / 500 | `results_all.csv`, `results_bitrate.csv`, `gt_{seq}_720p30.json`, `pred_{seq}_{level}.json`, `overlay_{seq}.png` |
-| [A2_uvg_eval2_cctv_encode](A2_uvg_eval2_cctv_encode.ipynb) | A-2 | CCTV형 1-pass CBR, veryfast, zerolatency, GOP 250 | 4000 ~ 125 + 2-pass 500 (A-1 압축본) | `results2_all.csv`, `results2_bitrate.csv`, `cctv_enc/` |
-| [A3_uvg_eval3_gop60](A3_uvg_eval3_gop60.ipynb) | A-3 (최종) | CCTV형 1-pass CBR, veryfast, zerolatency, GOP 60 | 4000 ~ 125 + 2-pass 500 (GOP 60 재인코딩) | `results3_all.csv`, `results3_bitrate.csv`, `cctv_gop60/` |
+| [A2_uvg_eval2_cctv_encode](A2_uvg_eval2_cctv_encode.ipynb) | A-2 | CCTV형 1-pass CBR, veryfast, zerolatency, GOP 250 | 4000 – 125 + 2-pass 500 (A-1 압축본) | `results2_all.csv`, `results2_bitrate.csv`, `cctv_enc/` |
+| [A3_uvg_eval3_gop60](A3_uvg_eval3_gop60.ipynb) | A-3 (최종) | CCTV형 1-pass CBR, veryfast, zerolatency, GOP 60 | 4000 – 125 + 2-pass 500 (GOP 60 재인코딩) | `results3_all.csv`, `results3_bitrate.csv`, `cctv_gop60/` |
 
 ## A-3 결과
 

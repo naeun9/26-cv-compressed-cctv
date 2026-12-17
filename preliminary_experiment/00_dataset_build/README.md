@@ -12,7 +12,7 @@ UVG-VCM 4K·60fps → 짝수 프레임(30fps) → 1280×720 무손실 기준 영
 |---|---|---|---|
 | [01_uvg_build_dataset](01_uvg_build_dataset.ipynb) | 원본을 저장하지 않고 받으면서 바로 기준 영상으로 변환. H.264 2-pass(medium, GOP 250) 4000/2000/1000/500kbps 압축. 원본 라벨 저장 | Internet On, CPU, ffmpeg | `uvg_cctv/{seq}/ref_720p30.mkv`, `h264_{k}k.mp4`, `ann_raw.json`, `done.json`, `first.png`/`last.png`, `meta.csv`, `contact_sheet.png` |
 | [02_uvg_label_inspect](02_uvg_label_inspect.ipynb) | `ann_raw.json` 구조 확인, 첫 프레임에 박스를 그려 좌표 해석 확인 | Input: `uvg_cctv` | `overlay_{seq}_key{k}.png` |
-| [03_uvg_rest_seq_encode](03_uvg_rest_seq_encode.ipynb) | A-3에 없던 6개 시퀀스를 A-3과 같은 명령으로 압축(4000~125kbps, 2-pass 500) + 720p GT + YOLO26s 예측. `ONLY_REST = False`면 12개 전체 | Input: `uvg_cctv`, GPU T4, Ultralytics 8.4.165 | `bdata/{seq}/cctv_{k}k.mp4`, `bdata/{seq}/2pass_500k.mp4`, `bdata/gt/`, `bdata/pred/`, `bitrate.csv` |
+| [03_uvg_rest_seq_encode](03_uvg_rest_seq_encode.ipynb) | A-3에 없던 6개 시퀀스를 A-3과 같은 명령으로 압축(4000–125kbps, 2-pass 500) + 720p GT + YOLO26s 예측. `ONLY_REST = False`면 12개 전체 | Input: `uvg_cctv`, GPU T4, Ultralytics 8.4.165 | `bdata/{seq}/cctv_{k}k.mp4`, `bdata/{seq}/2pass_500k.mp4`, `bdata/gt/`, `bdata/pred/`, `bitrate.csv` |
 
 01의 2-pass 압축본은 A-1에서만 썼다. 이후 실험은 A-3과 03의 CCTV형 압축본을 사용한다.
 
