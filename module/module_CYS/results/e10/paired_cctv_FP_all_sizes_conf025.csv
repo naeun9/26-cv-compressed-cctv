@@ -1,0 +1,7 @@
+rate,variant,control,metric,unit,n_seeds,mean_difference,std_difference,positive_seeds,negative_seeds,min_difference,max_difference
+500,spatial_gate,plain,cctv_FP_all_sizes_conf025,count,3,1.3333333333333333,27.53785273643051,1,2,-17.0,33.0
+500,channel_gate,plain,cctv_FP_all_sizes_conf025,count,3,-10.666666666666666,17.616280348965084,0,2,-31.0,0.0
+500,multiscale,plain,cctv_FP_all_sizes_conf025,count,3,9.0,12.288205727444508,2,0,0.0,23.0
+250,spatial_gate,plain,cctv_FP_all_sizes_conf025,count,3,-5.666666666666667,35.16153201061258,1,2,-33.0,34.0
+250,channel_gate,plain,cctv_FP_all_sizes_conf025,count,3,-1.6666666666666667,31.65964834506747,2,1,-35.0,28.0
+250,multiscale,plain,cctv_FP_all_sizes_conf025,count,3,1.0,27.874719729532707,2,1,-31.0,20.0

@@ -1,0 +1,7 @@
+rate,effect,metric,n_seeds,mean_difference_pp,std_difference_pp,positive_seeds,negative_seeds,min_difference_pp,max_difference_pp
+500,mid_minus_zero,cctv_macro_APs,3,-0.38595320604298183,0.668490562210544,0,1,-1.1578596181289456,0.0
+500,full_minus_zero,cctv_macro_APs,3,-0.38595320604298183,0.668490562210544,0,1,-1.1578596181289456,0.0
+500,full_minus_mid,cctv_macro_APs,3,0.0,0.0,0,0,0.0,0.0
+250,mid_minus_zero,cctv_macro_APs,3,1.1992754337576015,2.077205983537369,1,0,0.0,3.5978263012728045
+250,full_minus_zero,cctv_macro_APs,3,1.1992754337576015,2.077205983537369,1,0,0.0,3.5978263012728045
+250,full_minus_mid,cctv_macro_APs,3,0.0,0.0,0,0,0.0,0.0

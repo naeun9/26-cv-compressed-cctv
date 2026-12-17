@@ -1,0 +1,7 @@
+rate,condition,n_seeds,metric,mean,std,gain_over_baseline_pp,seeds_above_baseline,epoch0_selected_count
+500,zero,3,cctv_macro_APs,23.844202065100134,0.668490562210544,0.38595320604298067,1,2
+500,mid,3,cctv_macro_APs,23.458248859057154,0.0,0.0,0,3
+500,full,3,cctv_macro_APs,23.458248859057154,0.0,0.0,0,3
+250,zero,3,cctv_macro_APs,7.326108776625449,2.077205983537369,-1.1992754337576015,0,2
+250,mid,3,cctv_macro_APs,8.52538421038305,0.0,0.0,0,3
+250,full,3,cctv_macro_APs,8.52538421038305,0.0,0.0,0,3

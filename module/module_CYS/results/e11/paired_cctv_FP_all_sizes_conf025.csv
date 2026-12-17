@@ -1,0 +1,5 @@
+rate,condition,control,metric,unit,n_seeds,mean_difference,std_difference,positive_seeds,negative_seeds,min_difference,max_difference
+500,constant_3e4,constant_1e3,cctv_FP_all_sizes_conf025,count,3,-18.0,43.0,1,2,-66.0,17.0
+500,cosine_1e3,constant_1e3,cctv_FP_all_sizes_conf025,count,3,-3.0,8.54400374531753,1,2,-11.0,6.0
+250,constant_3e4,constant_1e3,cctv_FP_all_sizes_conf025,count,3,-29.666666666666668,36.473734842120756,0,3,-71.0,-2.0
+250,cosine_1e3,constant_1e3,cctv_FP_all_sizes_conf025,count,3,-11.0,13.228756555322953,0,3,-26.0,-1.0

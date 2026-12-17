@@ -1,0 +1,13 @@
+rate,seed,condition,control,metric,unit,difference
+500,42,constant_3e4,constant_1e3,cctv_macro_APs,pp,-1.1634369821231125
+500,43,constant_3e4,constant_1e3,cctv_macro_APs,pp,0.8523723605156377
+500,44,constant_3e4,constant_1e3,cctv_macro_APs,pp,-3.5809713575616406
+500,42,cosine_1e3,constant_1e3,cctv_macro_APs,pp,-0.2064543223326183
+500,43,cosine_1e3,constant_1e3,cctv_macro_APs,pp,-1.3794192609786364
+500,44,cosine_1e3,constant_1e3,cctv_macro_APs,pp,-1.105085510575357
+250,42,constant_3e4,constant_1e3,cctv_macro_APs,pp,-1.1654563784934737
+250,43,constant_3e4,constant_1e3,cctv_macro_APs,pp,-2.919610678265345
+250,44,constant_3e4,constant_1e3,cctv_macro_APs,pp,-4.783999028115806
+250,42,cosine_1e3,constant_1e3,cctv_macro_APs,pp,-0.5807176168402854
+250,43,cosine_1e3,constant_1e3,cctv_macro_APs,pp,-0.7755572409121543
+250,44,cosine_1e3,constant_1e3,cctv_macro_APs,pp,-2.3699755098398203

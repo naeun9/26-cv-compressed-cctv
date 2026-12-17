@@ -1,0 +1,22 @@
+# 요약 지표·설정·그래프만 저장소에 올린다.
+# 예측 JSON/NPY, 체크포인트, 시드별 상세 로그는 로컬과 Kaggle Output에 보관한다.
+*
+!.gitignore
+
+# E7~E11: 최상위 요약 파일만
+!/e*/
+!/e*/*.csv
+!/e*/*.png
+!/e*/protocol.json
+/e*/baseline_*
+
+# BKRS 비트레이트 게이트
+!/bkrs_bitrate_gate/
+!/bkrs_bitrate_gate/*.txt
+
+# BKRS 탐지 손실 추가 학습
+!/bkrs_detection_finetune/
+!/bkrs_detection_finetune/module-13v-b-output/
+!/bkrs_detection_finetune/module-13v-b-output/fcb_v13_detft_runs/
+!/bkrs_detection_finetune/module-13v-b-output/fcb_v13_detft_runs/*.csv
+!/bkrs_detection_finetune/module-13v-b-output/fcb_v13_detft_runs/history_s*.json

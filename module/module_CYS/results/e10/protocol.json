@@ -1,0 +1,127 @@
+{
+  "identity": {
+    "config": {
+      "context": "feature_development_p3",
+      "stage": "P3",
+      "structure": "dw3",
+      "objective": "det_only",
+      "variants": [
+        "plain",
+        "spatial_gate",
+        "channel_gate",
+        "multiscale"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "sequences": [
+        "HighwayView",
+        "CampusView",
+        "JobFair",
+        "VolleyballGame",
+        "FloorballGame",
+        "FloorballTrain"
+      ],
+      "ref_root": null,
+      "enc_root": null,
+      "gt_root": null,
+      "input_root": "/kaggle/input",
+      "weights": "yolo26s.pt",
+      "rates": [
+        500,
+        250
+      ],
+      "train_rate": 500,
+      "width": 16,
+      "frame_step": 5,
+      "gap_frames": 5,
+      "test_run": false,
+      "test_frames_per_split": 2,
+      "cache_dir": "/kaggle/working/e5_rgb_cache_full",
+      "output_dir": "/kaggle/working/e10_p3_feature_development_v1_full",
+      "device": "cuda:0",
+      "batch_size": 1,
+      "num_workers": 0,
+      "epochs": 20,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "grad_clip": 10.0,
+      "selection": "cctv_macro_APs",
+      "nms_conf": 0.001,
+      "nms_iou": 0.7,
+      "max_det": 300,
+      "diagnostic_thresholds": [
+        0.25,
+        0.1
+      ],
+      "diagnostic_iou": 0.5,
+      "extra_compute_limit": 0.05
+    },
+    "manifest_sha256": "815ca29a4062d0688962a9e298f9c0f605a96ef6cd9ef865ceaf13e2cb2e3476",
+    "data": {
+      "semantic_GT_sha256": "33f86165e7ddb232628e32493a3476336aa3dcf996477cd80a552d1017961ba2",
+      "cached_pixels_sha256": "dbe516bd648be44c4d7dfab083c81826ebecc1c1af8536e5da514e2bb6cca89b",
+      "unique_pixel_files": 819,
+      "scope": "train/val cached pixels and GT; no test pixels read"
+    },
+    "source_hashes": {
+      "e10_runner.py": "f3b373b7f48c87dc47634b7f015c47e1f3d99b750a4b77441b48c932cb390b06",
+      "e10_data.py": "b933c286134da3ca2926d30820f0bd3475083686a1235f48f398ab7cf6fb5d92",
+      "e10_models.py": "50a37b56c8a040d0e56ae2c0829c7061b6f06d720be2c56f8cbd628339adb014",
+      "e10_objects.py": "af88b501c8c4f8ddc2d5954402adce5a8ed9720ef975c546ce303e54ab8d965b"
+    },
+    "weights_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "runtime": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "Tesla T4"
+    }
+  },
+  "protocol_sha256": "a7b268161e754db0718728f2697760e63fbaa4dbccc253adc7b075f4624a91b0",
+  "model": {
+    "weights_path": "/kaggle/working/yolo26s.pt",
+    "weights_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "ultralytics": "8.4.165",
+    "torch": "2.11.0+cu130",
+    "selected_head": "one2many only",
+    "dtype": "float32",
+    "reg_max": 1,
+    "regression_note": "CIoU plus distance L1; not distribution-bin DFL",
+    "input_shape": [
+      1,
+      3,
+      736,
+      1280
+    ],
+    "stage": "P3",
+    "block_index": 16,
+    "stride": 8,
+    "expected_channels": 128,
+    "part": "neck",
+    "injection": "actual selected-stage block output, before downstream blocks and saved skips",
+    "teacher": "diagnostic only: same frozen network, original RGB, no-grad early stop at selected block",
+    "learning_objective": "detection loss only; no KD or frequency input",
+    "variants": [
+      "plain",
+      "spatial_gate",
+      "channel_gate",
+      "multiscale"
+    ],
+    "inference_inputs": [
+      "compressed RGB"
+    ]
+  },
+  "train_rate": 500,
+  "secondary_rate": 250,
+  "selection": "500kbps CCTV macro sequence APs; epoch0 eligible; earliest best on ties",
+  "reference_used_for_student_inference": false,
+  "test_split_scored": false,
+  "resume_supported": "epoch-boundary optimizer/model/RNG restore; interrupted epoch repeats",
+  "sampling": "sequence-balanced replacement; identical stored per-seed epoch schedules across all four variants",
+  "loss": "official one2many detection loss only; reference RGB diagnostic only; no KD or frequency reconstruction",
+  "frequency": "none; compressed RGB features only",
+  "variant_design": "plain E7 DW3, identity-initialized spatial/channel gates on delta, or DW3/DW5 context average"
+}

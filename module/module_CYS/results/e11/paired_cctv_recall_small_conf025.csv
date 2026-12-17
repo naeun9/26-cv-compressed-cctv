@@ -1,0 +1,5 @@
+rate,condition,control,metric,unit,n_seeds,mean_difference,std_difference,positive_seeds,negative_seeds,min_difference,max_difference
+500,constant_3e4,constant_1e3,cctv_recall_small_conf025,ratio,3,-0.15656565656565655,0.25175387235085106,0,2,-0.44696969696969696,0.0
+500,cosine_1e3,constant_1e3,cctv_recall_small_conf025,ratio,3,-0.022727272727272724,0.054629564779757396,1,2,-0.08333333333333331,0.022727272727272707
+250,constant_3e4,constant_1e3,cctv_recall_small_conf025,ratio,3,-0.10101010101010101,0.10285561542634496,0,3,-0.2196969696969697,-0.037878787878787845
+250,cosine_1e3,constant_1e3,cctv_recall_small_conf025,ratio,3,0.01010101010101011,0.024352653436850908,1,1,-0.007575757575757569,0.0378787878787879
