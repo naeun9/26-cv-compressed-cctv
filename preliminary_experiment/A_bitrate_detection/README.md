@@ -29,7 +29,7 @@ HighwayView + CampusView의 CCTV 클래스, 입력 640. 공은 Volleyball·Floor
 
 - 작은 객체는 4000kbps에서도 원본의 85.9%로 떨어졌다.
 - 500kbps에서 250kbps로 갈 때 하락 폭이 가장 컸다.
-- 실제 CCTV 운용 수준(제조사 720p 녹화 기준 400kbps)이 이 두 단계 사이에 있어, 500kbps를 주 조건, 250kbps를 보조 조건으로 정했다.
+- 작은 객체의 성능 저하가 뚜렷한 500kbps와 250kbps를 이후 실험의 주요 평가 조건으로 정했다.
 
 ## 평가 조건
 
@@ -48,4 +48,4 @@ ffmpeg -i ref_720p30.mkv -c:v libx264 -preset veryfast -tune zerolatency -profil
 
 ## 참고
 
-저장소의 노트북에는 실행 출력이 없다. 위 결과 표는 최종보고서 표 2의 수치다. A-1, A-2와 125kbps 결과는 저장소에 남아 있지 않다.
+저장소의 노트북에는 실행 출력이 없다. 위 결과 표는 최종보고서 표 3의 수치다. A-1, A-2와 125kbps 결과는 저장소에 남아 있지 않다.
