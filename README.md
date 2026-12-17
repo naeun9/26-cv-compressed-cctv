@@ -8,10 +8,6 @@ CCTV 영상은 저장과 전송을 위해 압축되며, 압축이 강할수록 �
 
 이 저장소는 YOLO26s의 neck과 head는 그대로 두고 백본에 경량 어댑터 2개를 추가해, 압축 영상의 특징을 원본 영상의 특징에 가깝게 보정하는 방법 **BKRS**와 그 실험을 담고 있다.
 
-<br>
-
----
-
 ## 주요 결과
 
 UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 측정하였다.
@@ -61,10 +57,6 @@ UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 �
 
 전체 결과는 [`module/README.md`](module/README.md), 결과 CSV는 [`results/`](results/README.md)에 있다.
 
-<br>
-
----
-
 ## 방법
 
 ```
@@ -84,10 +76,6 @@ UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 �
 | 손실 | P3·P4·P5 특징 오차 + 소형 객체 영역 오차 + 원본 입력 유지 손실 |
 | 학습 데이터 | UVG-VCM 6개 시퀀스 + Urban Tracker 3개 시퀀스, 3,278장 |
 
-<br>
-
----
-
 ## 저장소 구조
 
 | 폴더 | 내용 |
@@ -97,10 +85,6 @@ UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 �
 | [`evaluation/`](evaluation/README.md) | 최종 모델 평가: 원본, 지연 시간, RF-DETR 비교, JobFair, TSBOW |
 | [`results/`](results/README.md) | 보고서 표별 결과 CSV |
 | [`archive/`](archive/README.md) | 보고서에 사용하지 않은 참고 실험 |
-
-<br>
-
----
 
 ## 실행
 
@@ -119,10 +103,6 @@ UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 �
 <br>
 
 각 노트북에 필요한 Kaggle Input은 폴더별 README에 있다.
-
-<br>
-
----
 
 ## 데이터
 
@@ -143,17 +123,9 @@ UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 �
 - 데이터셋 정답 파일
 - 모델 가중치 (`*.pt`)
 
-<br>
-
----
-
 ## 라이선스
 
 AGPL-3.0. 탐지기 YOLO26s와 Ultralytics의 라이선스(AGPL-3.0)를 따른다.
-
-<br>
-
----
 
 ## 인용
 

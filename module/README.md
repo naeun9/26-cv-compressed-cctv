@@ -2,10 +2,6 @@
 
 최종 모델 BKRS, 비트레이트별 보정 강도를 조절한 개선 버전, 팀원별 개발 실험이다.
 
-<br>
-
----
-
 ## 폴더
 
 | 경로 | 내용 |
@@ -14,10 +10,6 @@
 | [`final_improved/`](final_improved/README.md) | BKRS의 보정 강도를 비트레이트별로 조절한 개선 버전 (재학습 없음) |
 | `module_KNE/` | BKRS 개발 과정. `ablation/`은 보고서 4.5절 실험, `dev/`는 그 밖의 개발 실험 |
 | [`module_CYS/`](module_CYS/README.md) | 탐색 실험: 주파수 입력, 넥 P3 보정, BKRS 확장 |
-
-<br>
-
----
 
 ## BKRS
 
@@ -42,10 +34,6 @@ YOLO26s의 neck과 head는 그대로 두고, 백본 layer 2와 layer 4 출력 �
 - **K**: Keep, 원본 입력 유지 손실
 - **R**: René 데이터 추가
 - **S**: layer 5·6 낮은 학습률(Slow)
-
-<br>
-
----
 
 ## 결과
 
@@ -90,10 +78,6 @@ YOLO26s의 neck과 head는 그대로 두고, 백본 layer 2와 layer 4 출력 �
   - BKRS: AP +0.90* [0.38, 1.43], APs +0.52 [−0.14, 1.20]
   - final_improved: 아직 평가하지 않음
 
-<br>
-
----
-
 ## 연산 비용
 
 | | 보정 없음 | BKRS | 차이 |
@@ -109,7 +93,5 @@ YOLO26s의 neck과 head는 그대로 두고, 백본 layer 2와 layer 4 출력 �
 - 다만 BKRS 가중치와 원래 YOLO26s 가중치를 모두 저장해야 한다.
 
 <br>
-
----
 
 자세한 내용은 [`final_improved/README.md`](final_improved/README.md), 결과 CSV는 저장소 맨 위 [`results/`](../results/README.md)에 있다.
