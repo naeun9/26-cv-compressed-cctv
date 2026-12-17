@@ -1,0 +1,120 @@
+{
+ "chosen": "S",
+ "rule": "S 유지",
+ "sel": {
+  "S": {
+   "score": 2.666,
+   "gain": {
+    "stmarc": 4.423,
+    "uvgval": 0.908
+   },
+   "safe": {
+    "stmarc_ref": 0.06,
+    "stmarc_4000": -0.19,
+    "stmarc_2000": -0.27,
+    "uvgval_ref": -0.27,
+    "uvgval_4000": 0.07,
+    "uvgval_2000": 0.37
+   },
+   "ok": true,
+   "params_add": 54368,
+   "GFLOPs_add": 2.581
+  },
+  "P3D": {
+   "score": 1.616,
+   "gain": {
+    "stmarc": 3.125,
+    "uvgval": 0.107
+   },
+   "safe": {
+    "stmarc_ref": 1.95,
+    "stmarc_4000": 2.03,
+    "stmarc_2000": 2.27,
+    "uvgval_ref": -1.28,
+    "uvgval_4000": -1.18,
+    "uvgval_2000": -1.07
+   },
+   "ok": false,
+   "params_add": 4400,
+   "GFLOPs_add": 0.125
+  },
+  "SP3D": {
+   "score": 3.438,
+   "gain": {
+    "stmarc": 5.898,
+    "uvgval": 0.978
+   },
+   "safe": {
+    "stmarc_ref": 1.52,
+    "stmarc_4000": 1.46,
+    "stmarc_2000": 1.93,
+    "uvgval_ref": -1.16,
+    "uvgval_4000": -0.71,
+    "uvgval_2000": -0.46
+   },
+   "ok": false,
+   "params_add": 58768,
+   "GFLOPs_add": 2.706
+  },
+  "vs_S": {
+   "P3D": {
+    "score": -1.049,
+    "gain": {
+     "stmarc": -1.298,
+     "uvgval": -0.8
+    },
+    "safe": {
+     "stmarc_ref": 1.89,
+     "stmarc_4000": 2.22,
+     "stmarc_2000": 2.53,
+     "uvgval_ref": -1.01,
+     "uvgval_4000": -1.26,
+     "uvgval_2000": -1.43
+    },
+    "ok": false
+   },
+   "SP3D": {
+    "score": 0.773,
+    "gain": {
+     "stmarc": 1.475,
+     "uvgval": 0.07
+    },
+    "safe": {
+     "stmarc_ref": 1.46,
+     "stmarc_4000": 1.65,
+     "stmarc_2000": 2.2,
+     "uvgval_ref": -0.89,
+     "uvgval_4000": -0.79,
+     "uvgval_2000": -0.83
+    },
+    "ok": false
+   }
+  }
+ },
+ "cfg": {
+  "kind": "B",
+  "steps": 3000,
+  "m2": 32,
+  "m4": 64,
+  "lam_keep": 1.0,
+  "bb": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "lr_bb_layer": {
+   "5": 1e-05,
+   "6": 1e-05
+  },
+  "base": "S"
+ },
+ "hold": "HighwayDrive",
+ "from_v14": [
+  "S_s0",
+  "S_s1"
+ ]
+}

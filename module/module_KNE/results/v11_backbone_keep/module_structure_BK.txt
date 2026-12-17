@@ -1,0 +1,82 @@
+설정: {'kind': 'B', 'data': ['HighwayDrive', 'WinterDrive', 'TrafficLights', 'OfficeWalk', 'SpotRobot', 'BoatReverse', 'rouenX', 'sherbrookeX'], 'steps': 3000, 'm2': 32, 'm4': 64, 'lam_keep': 1.0, 'bb': [0, 1, 2, 3, 4]}
+주입 위치: YOLO26s backbone layer 2 출력(stride 4, 128ch), layer 4 출력(stride 8, 256ch) — x + Adapter(x)
+추가 params 54,368, 추가 GFLOPs 2.581 (1280×736 1장, thop, 2×MAC) / YOLO26s 47.6 GFLOPs
+백본 layer [0, 1, 2, 3, 4] 가중치 학습: 296,640 params (원래 layer를 대체, 추가 연산 없음). neck·head 고정
+
+at                             ModuleDict   params 54,368
+at.2                           AdapterF     params 11,296
+at.2.inp                       Sequential   params 4,192
+at.2.blk                       Sequential   params 2,880
+at.2.out                       Conv2d       params 4,224
+at.4                           AdapterF     params 43,072
+at.4.inp                       Sequential   params 16,576
+at.4.blk                       Sequential   params 9,856
+at.4.out                       Conv2d       params 16,640
+bb                             ModuleDict   params 296,640
+bb.0                           Conv         params 928
+bb.0.conv                      Conv2d       params 864
+bb.0.bn                        BatchNorm2d  params 64
+bb.0.act                       SiLU         params 0
+bb.1                           Conv         params 18,560
+bb.1.conv                      Conv2d       params 18,432
+bb.1.bn                        BatchNorm2d  params 128
+bb.1.act                       SiLU         params 0
+bb.2                           C3k2         params 26,080
+bb.2.cv1                       Conv         params 4,224
+bb.2.cv2                       Conv         params 12,544
+bb.2.m                         ModuleList   params 9,312
+bb.3                           Conv         params 147,712
+bb.3.conv                      Conv2d       params 147,456
+bb.3.bn                        BatchNorm2d  params 256
+bb.3.act                       SiLU         params 0
+bb.4                           C3k2         params 103,360
+bb.4.cv1                       Conv         params 16,640
+bb.4.cv2                       Conv         params 49,664
+bb.4.m                         ModuleList   params 37,056
+
+ModuleDict(
+  (2): AdapterF(
+    (inp): Sequential(
+      (0): Conv2d(128, 32, kernel_size=(1, 1), stride=(1, 1))
+      (1): GroupNorm(8, 32, eps=1e-05, affine=True)
+      (2): SiLU()
+    )
+    (blk): Sequential(
+      (0): Dil(
+        (dw): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=32)
+        (pw): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (gn): GroupNorm(8, 32, eps=1e-05, affine=True)
+        (act): SiLU()
+      )
+      (1): Dil(
+        (dw): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(2, 2), dilation=(2, 2), groups=32)
+        (pw): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1))
+        (gn): GroupNorm(8, 32, eps=1e-05, affine=True)
+        (act): SiLU()
+      )
+    )
+    (out): Conv2d(32, 128, kernel_size=(1, 1), stride=(1, 1))
+  )
+  (4): AdapterF(
+    (inp): Sequential(
+      (0): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1))
+      (1): GroupNorm(8, 64, eps=1e-05, affine=True)
+      (2): SiLU()
+    )
+    (blk): Sequential(
+      (0): Dil(
+        (dw): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=64)
+        (pw): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+        (gn): GroupNorm(8, 64, eps=1e-05, affine=True)
+        (act): SiLU()
+      )
+      (1): Dil(
+        (dw): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(2, 2), dilation=(2, 2), groups=64)
+        (pw): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1))
+        (gn): GroupNorm(8, 64, eps=1e-05, affine=True)
+        (act): SiLU()
+      )
+    )
+    (out): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+  )
+)
