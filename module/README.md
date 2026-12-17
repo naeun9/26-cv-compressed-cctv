@@ -8,8 +8,9 @@
 |---|---|
 | `BKRS_final.ipynb` | 최종 모델 BKRS 학습과 평가 데이터 평가 |
 | [`final_improved/`](final_improved/README.md) | BKRS의 보정 강도를 비트레이트별로 조절한 개선 버전 (재학습 없음) |
-| `module_KNE/` | BKRS 개발 과정. `ablation/`은 보고서 4.5절 실험, `dev/`는 그 밖의 개발 실험 |
+| [`module_KNE/`](module_KNE/README.md) | BKRS 개발 과정. `ablation/`은 보고서 4.5절 실험, `dev/`는 그 밖의 개발 실험 |
 | [`module_CYS/`](module_CYS/README.md) | 탐색 실험: 주파수 입력, 넥 P3 보정, BKRS 확장 |
+| [`module_ASH/`](module_ASH/README.md) | 추가 예정 |
 
 ## BKRS
 
@@ -84,6 +85,7 @@ BKRS의 원본 열은 신뢰구간을 구하지 않은 값이다.
 **참고**
 
 - final_improved의 500·250 kbps는 BKRS와 같은 결과이고, 원본은 보정 없는 탐지기와 같다.
+- 공 APs 250 kbps: 보정 없음 5.56 → BKRS 7.85 (+2.29%p, 상대 +41%)
 
 <br>
 
