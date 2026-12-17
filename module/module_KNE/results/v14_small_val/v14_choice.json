@@ -1,0 +1,92 @@
+{
+ "chosen": "S",
+ "sel": {
+  "S": {
+   "score": 2.366,
+   "gain": {
+    "stmarc": 3.823,
+    "uvgval": 0.908
+   },
+   "safe": {
+    "stmarc_ref": 0.06,
+    "stmarc_4000": -0.57,
+    "stmarc_2000": 0.06,
+    "uvgval_ref": -0.27,
+    "uvgval_4000": 0.07,
+    "uvgval_2000": 0.37
+   },
+   "ok": false
+  },
+  "SK": {
+   "score": 2.098,
+   "gain": {
+    "stmarc": 3.435,
+    "uvgval": 0.76
+   },
+   "safe": {
+    "stmarc_ref": -0.21,
+    "stmarc_4000": -0.46,
+    "stmarc_2000": -0.22,
+    "uvgval_ref": -0.09,
+    "uvgval_4000": 0.16,
+    "uvgval_2000": 0.3
+   },
+   "ok": false
+  },
+  "S8": {
+   "score": 2.4,
+   "gain": {
+    "stmarc": 3.78,
+    "uvgval": 1.02
+   },
+   "safe": {
+    "stmarc_ref": -0.66,
+    "stmarc_4000": -0.75,
+    "stmarc_2000": -0.6,
+    "uvgval_ref": -0.29,
+    "uvgval_4000": 0.07,
+    "uvgval_2000": 0.43
+   },
+   "ok": false
+  }
+ },
+ "cfg": {
+  "kind": "B",
+  "steps": 3000,
+  "m2": 32,
+  "m4": 64,
+  "lam_keep": 1.0,
+  "data": [
+   "WinterDrive",
+   "TrafficLights",
+   "OfficeWalk",
+   "SpotRobot",
+   "BoatReverse",
+   "rouenX",
+   "sherbrookeX",
+   "reneX"
+  ],
+  "bb": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "lr_bb_layer": {
+   "5": 1e-05,
+   "6": 1e-05
+  }
+ },
+ "hold": "HighwayDrive",
+ "small_count": {
+  "HighwayDrive": 1493,
+  "WinterDrive": 950,
+  "TrafficLights": 765,
+  "OfficeWalk": 0,
+  "SpotRobot": 0,
+  "BoatReverse": 0
+ }
+}

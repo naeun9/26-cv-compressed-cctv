@@ -1,0 +1,7 @@
+group,metric,BKRS_mean_minus_none,ci_lo,ci_hi
+map5,AP,0.9,0.38,1.43
+map5,APs,0.52,-0.14,1.2
+map5,APm,0.88,0.26,1.66
+agnostic,AP,0.04,-0.44,0.54
+agnostic,APs,0.41,-0.01,0.91
+agnostic,APm,-0.22,-0.74,0.4
