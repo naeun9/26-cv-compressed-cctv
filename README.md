@@ -149,7 +149,7 @@ UVG-VCM 무압축 영상을 CCTV형 H.264로 압축한 평가 데이터에서 �
 
 ## 라이선스
 
-코드는 MIT 라이선스이다. 탐지기 YOLO26s와 Ultralytics는 AGPL-3.0을 따른다.
+AGPL-3.0. 탐지기 YOLO26s와 Ultralytics의 라이선스(AGPL-3.0)를 따른다.
 
 <br>
 
