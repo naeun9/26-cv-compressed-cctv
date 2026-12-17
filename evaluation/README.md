@@ -6,11 +6,11 @@
 
 | 노트북 | 보고서 | 내용 | 결과 |
 |---|---|---|---|
-| `FCB_1280_v13_ref_latency.ipynb` | 표4(원본), 표5 | 평가 데이터 원본 영상의 AP, GFLOPs | `fcb_ref_runs.zip` |
-| `FCB_1280_v13_latency_fp16.ipynb` | 표5 | FP32·FP16 지연 시간 (T4, batch 1, 1280×736, NMS 제외, 100회×5번 중앙값) | `fcb_lat_runs.zip` |
-| `FCB_1280_RFDETR_compare.ipynb` | 표6 | RF-DETR Nano·Medium과 비교 (COCO 사전학습, 학습 없음) | `fcb_rfdetr_runs.zip` |
-| `FCB_1280_final_JobFair.ipynb` | 표10 | JobFair 원본·4000~250 kbps 평가 | `fcb_jobfair_runs.zip` |
-| `FCB_1280_v13_TSBOW.ipynb` | 표11 | TSBOW 카메라 분리 검증 세트 3,292장, 재학습 없이 평가 | `fcb_tsbow_runs.zip` |
+| `eval_original.ipynb` | 표4(원본), 표5 | 평가 데이터 원본 영상의 AP, GFLOPs | `fcb_ref_runs.zip` |
+| `eval_latency.ipynb` | 표5 | FP32·FP16 지연 시간 (T4, batch 1, 1280×736, NMS 제외, 100회×5번 중앙값) | `fcb_lat_runs.zip` |
+| `eval_rfdetr.ipynb` | 표6 | RF-DETR Nano·Medium과 비교 (COCO 사전학습, 학습 없음) | `fcb_rfdetr_runs.zip` |
+| `eval_jobfair.ipynb` | 표10 | JobFair 원본·4000–250 kbps 평가 | `fcb_jobfair_runs.zip` |
+| `eval_tsbow.ipynb` | 표11 | TSBOW 카메라 분리 검증 세트 3,292장, 재학습 없이 평가 | `fcb_tsbow_runs.zip` |
 
 결과 CSV는 저장소 맨 위 `results/`와 `module/module_KNE/results/`에 있다.
 
