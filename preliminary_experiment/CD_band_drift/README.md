@@ -1,43 +1,85 @@
-# 사전실험 C·D: 주파수 대역 교체(Oracle)와 탐지기 내부 Feature Drift
+# 사전실험 C·D: 주파수 대역 교체와 탐지기 내부 특징 변화
 
-노트북: `CD1_cd_preliminary`
+| 실험 | 질문 | 답 |
+|---|---|---|
+| C | 어떤 대역을 원본으로 되돌리면 탐지가 회복되나? | 입력 1280에서는 Mid가 가장 크다 |
+| D | 압축하면 탐지기 내부 어디가 변하고, 미탐과 관련이 있나? | 압축이 강할수록 모든 층이 변하고, 작은 객체 미탐과의 상관은 넥 P3·P4가 가장 높다 |
+
+## 노트북과 결과
+
+| 노트북 | 결과 | 내용 |
+|---|---|---|
+| [CD1_cd_preliminary](CD1_cd_preliminary.ipynb) | `cd_results.zip` | 첫 실행. **최종보고서에 쓴 수치** |
+| [newD](newD.ipynb) | `newD_output.zip` | D의 상관 계산을 고친 뒤 C·D 전체를 다시 실행 |
+
+**두 노트북의 코드 차이는 D의 상관 계산뿐이다.** CD1은 원본에서 찾은 작은 객체가 없는 프레임(미탐률을 정의할 수 없음)이 섞인 묶음의 상관이 빈 값이 되어 평균에서 빠졌다. `newD`는 그런 프레임만 제외하고 나머지로 계산한다. C의 작은 수치 차이는 영상을 다시 압축해서 생긴 것이다.
+
+## C: 주파수 대역 교체
+
+8×8 DCT에서 한 대역만 원본 계수로 바꾸고 탐지했다. CCTV APₛ, 입력 1280이며 `CD1 / newD` 순서다.
+
+| 조건 | 1000kbps | 500kbps | 250kbps |
+|---|---:|---:|---:|
+| 압축 그대로 | 32.61 / 32.10 | 26.51 / 26.14 | 11.45 / 12.13 |
+| Low 교체 | 33.14 / 32.46 | 27.53 / 27.34 | 14.47 / 14.72 |
+| **Mid 교체** | **36.12 / 35.58** | **33.23 / 32.95** | **25.93 / 27.23** |
+| High 교체 | 35.14 / 34.50 | 30.05 / 29.98 | 16.27 / 17.94 |
+| High 제거 | 30.52 / 29.96 | 25.20 / 24.62 | 10.51 / 11.17 |
+| 원본 | 43.11 | 43.11 | 43.11 |
+
+- 압축으로 놓친 작은 객체 중 Mid 교체로 다시 찾은 비율은 1000/500/250kbps에서 35.5/37.9/34.3%였다(CD1).
+- High를 지우면 성능이 떨어졌다. High 교체의 효과가 단순히 압축 잡음을 없앤 결과는 아니라는 뜻이다.
+- **입력 640에서는 결과가 다르다.** 250kbps CCTV에서 Low 교체(14.04)가 Mid 교체(12.82)보다 높았다(CD1). Mid의 우위는 입력 1280에서 확인한 것이다.
+- 500kbps 압축본을 1280으로 넣은 APₛ(26.51)가 원본을 640으로 넣은 APₛ(21.93)보다 높아, 이후 입력 크기를 1280으로 정했다.
+
+원본 계수를 쓰는 진단 실험(oracle)이므로 **대역 정보의 중요도**를 보여 줄 뿐, 압축 영상만으로 이만큼 복원할 수 있다는 뜻은 아니다. 실제로 Mid를 추정해 본 결과는 [module_CYS](../../module/module_CYS/README.md)에 있다.
+
+## D: 탐지기 내부 특징 변화
+
+CCTV, 입력 1280 결과다. 상대 오차는 `‖압축 − 원본‖² / ‖원본‖²`이고, 상관은 프레임별 작은 객체 영역의 오차와 미탐률 사이의 Spearman ρ다.
+
+| 위치 | 상대 오차 500 / 250kbps (CD1) | 상관 CD1 | 상관 newD |
+|---|---:|---:|---:|
+| 백본 stride 4 | 0.548 / 0.724 | 0.539 | 0.509 |
+| 백본 stride 8 | 0.399 / 0.591 | 0.557 | 0.559 |
+| 백본 stride 16 | 0.366 / 0.572 | 0.493 | 0.500 |
+| 백본 stride 32 | 0.328 / 0.549 | 0.441 | 0.464 |
+| **넥 P3** | 0.165 / 0.250 | **0.626** | **0.607** |
+| **넥 P4** | 0.394 / 0.609 | **0.623** | **0.589** |
+| 넥 P5 | 0.631 / 1.282 | 0.585 | 0.560 |
+
+- 계산을 고친 뒤에도 P3, P4가 가장 높다는 결론은 같다.
+- P3는 상대 오차가 가장 작지만 상관은 가장 높다. **오차가 큰 층이 곧 중요한 층은 아니다.**
+- 공 영상에서는 두 노트북의 결과가 크게 다르다. 예를 들어 입력 1280 P4의 상관이 0.167에서 0.494로 바뀌었으므로 **공 결과는 `newD`를 사용한다.**
+- 상관만으로 보정 위치를 정할 수 없다. 이후 위치 비교 실험에서는 백본 앞부분이 선택됐다.
+
+## 실험 조건
 
 | 항목 | 내용 |
 |---|---|
 | Input | `uvg_cctv` (기준 영상), `bdata` (`03_uvg_rest_seq_encode` Output) |
 | 압축 영상 | `bdata`에 해당 시퀀스가 없으면 A-3과 같은 명령으로 재인코딩 (평가 5개 시퀀스는 재인코딩본 사용) |
-| 시퀀스 | CCTV: HighwayView, CampusView / Ball: VolleyballGame, FloorballGame, FloorballTrain |
-| 비트레이트 | 1000 / 500 / 250 kbps |
+| 시퀀스 | CCTV: HighwayView, CampusView / 공: VolleyballGame, FloorballGame, FloorballTrain |
+| 비트레이트 | 1000 / 500 / 250kbps |
 | 프레임 | 5프레임 간격 |
 | 탐지 | Ultralytics 8.4.165, YOLO26s, `imgsz` 640·1280, `conf=0.001`, `max_det=300` |
 | 입력 경로 | ffmpeg yuv420p 디코딩 → 640은 `cv2.INTER_AREA`로 640×360 축소 → OpenCV I420→BGR |
-| 매칭 | conf 0.25, IoU 0.5, 같은 클래스 |
+| 매칭 | 신뢰도 0.25, IoU 0.5, 같은 클래스 |
+| C | Y 채널 8×8 DCT, DC(0)·Low(1–2)·Mid(3–6)·High(7–14). 색차(U·V)는 압축본, Reference만 원본. 회복률은 track 단위 bootstrap 1,000회 |
+| D | 원본·1000·500·250kbps를 한 배치로 입력, forward hook. 백본 layer 2·4·6·10, 넥 P3·P4·P5 (Detect 입력) |
 
-## C: 주파수 대역 교체
+## 결과 zip
 
-- 8×8 블록 DCT (Y), 대역 DC(0)·Low(1–2)·Mid(3–6)·High(7–14)
-- 조건: Baseline / Low·Mid·High 원본 계수로 교체 / High_remove (압축 High 계수 0) / Reference
-- 대역 교체 조건의 색차(U·V)는 압축본, Reference만 원본
-- 지표: APs·APm·APl, 회복량, 작은 객체 회복률 (track 단위 bootstrap 1,000회)
-
-## D: Feature Drift
-
-- 원본·1000·500·250 kbps를 한 배치로 입력, forward hook
-- 층: Backbone stride 4·8·16·32 (layer 2·4·6·10), Neck P3·P4·P5 (Detect 입력)
-- 지표: relative error, cosine similarity, 채널 정규화 MSE, 작은 객체 영역 버전
-- 주입 위치 후보: 프레임별 작은 객체 영역 drift와 작은 객체 미탐률의 Spearman ρ, (시퀀스, 비트레이트) 그룹 평균
-
-## CD_results.zip
+두 zip의 구성은 같다. 파일은 `CD_out/` 안에 있고, 공통 함수 `cd_lib.py`와 가중치 `yolo26s.pt`가 함께 들어 있다.
 
 | 파일 | 내용 |
 |---|---|
 | `C_ap.csv` | 그룹·비트레이트·조건·입력 크기별 AP |
 | `C_object.csv` | 객체별 탐지 여부 |
-| `C_object_recovery.csv` | 작은 객체 회복률, bootstrap 95% 구간 |
+| `C_object_recovery.csv` | 크기별 객체 회복률, bootstrap 95% 구간 |
 | `C_per_sequence.csv` | 시퀀스별 회복률 |
-| `D_feature_drift.csv` | 프레임·층별 drift |
+| `D_feature_drift.csv` | 프레임·층별 특징 오차 |
 | `D_frame_miss.csv` | 프레임별 작은 객체 미탐률 |
-| `D_summary.csv` | 그룹·비트레이트·층별 평균 drift |
+| `D_summary.csv` | 그룹·비트레이트·층별 평균 오차 |
 | `D_injection_candidates.csv` | 층별 Spearman ρ 평균 |
 | `C_fig_band_APs_{cctv,ball}.png`, `D_fig_drift_{cctv,ball}.png` | 그림 |
-| `cd_lib.py` | 노트북 공통 함수 |
