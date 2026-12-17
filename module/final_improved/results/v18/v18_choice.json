@@ -1,0 +1,16 @@
+{
+ "alpha": {
+  "le500": 1.0,
+  "1000": 0.75,
+  "2000": 0.25,
+  "4000": 0.25,
+  "ref": 0.0
+ },
+ "rule": "검증 Xiph(의사 정답)·UVG-val, 후보 = 두 검증셋 d≥0 & α≤아래 비트레이트 α, 평균 최대(동률이면 작은 α)",
+ "weights": "v14 S s0·s1",
+ "xiph_frames": {
+  "rush_hour": 300,
+  "pedestrian_area": 300
+ },
+ "pseudo_model": "yolo26x.pt"
+}
