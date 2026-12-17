@@ -1,0 +1,5 @@
+model,input,GFLOPs,ms_T4_b1,params_M
+YOLO26s,1280×736,53.1,33.81,10.01
+rfdetr_nano,384×384,31.9,29.56,30.47
+rfdetr_medium,576×576,78.6,41.88,33.69
+rfdetr_medium_704x1280,1280×704,268.8,114.15,33.69
